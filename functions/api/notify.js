@@ -4,9 +4,12 @@
 //   GET  /api/admin/notifications   (admin) {ready, next_allowed, list}
 //   POST /api/admin/notify          (admin) {title:{or,en}, body:{or,en}, open, test}
 //
-// The game puts every phone in the topic of its language (lang_or / lang_en);
-// debug builds also join "test". The Odia text goes to lang_or and the
-// English text to lang_en; "test" sends both to the test topic only.
+// The game puts every phone in the topic of its language (pariksha_lang_or /
+// pariksha_lang_en); debug builds also join "pariksha_test". The Odia text goes to
+// pariksha_lang_or and the English text to pariksha_lang_en; "test" sends both to
+// the test topic only. The "pariksha_" prefix matters: this game shares its Firebase
+// project with the Bengali game, whose phones are in lang_bn / lang_en / all / test.
+const TOPIC = 'pariksha_';
 //
 // Needs the Worker secret FIREBASE_SERVICE_ACCOUNT: the whole JSON key file
 // from Firebase → Project settings → Service accounts → Generate new private key.
@@ -142,7 +145,7 @@ export async function adminNotifyRoute(route, request, env) {
     const bearer = await accessToken(sa);
     const results = {};
     for (const l of langs) {
-      results[l] = await sendOne(sa, bearer, test ? 'test' : `lang_${l}`, t[l], b[l], open);
+      results[l] = await sendOne(sa, bearer, test ? `${TOPIC}test` : `${TOPIC}lang_${l}`, t[l], b[l], open);
     }
     const result = langs.map((l) => `${l}: ${results[l]}`).join(', ');
     await DB.prepare(
