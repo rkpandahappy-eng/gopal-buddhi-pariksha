@@ -1,0 +1,65 @@
+GOPAL BUDDHI PARIKSHA - HOW TO ADD NEW LEVELS (no Play Store update needed)
+=======================================================================
+
+ADMIN PANEL
+  https://gopal-buddhi-pariksha.rkpandahappy.workers.dev/admin/
+  Sign in with your admin password (the one you saved in Cloudflare as ADMIN_PASSWORD).
+
+ADD A LEVEL
+  1. Pick the tab: "Outsmart the King" or "Brain Challenge".
+  2. Click "Add a new level".
+  3. Fill all 10 riddles: question, 4 answers and a short "why",
+     each in Odia AND English. Tick the right answer
+     (the game shuffles the answers by itself).
+  4. Click Publish. Players see it within about 10 minutes
+     (next time they open the game, marked NEW for 3 weeks).
+  Your draft is saved in this browser until you publish.
+
+RULES
+  - Exactly 10 riddles per level, or the game skips that level.
+  - Never reorder levels. Players' stars are saved by level number.
+  - You can edit any published level, but only the LAST level can be removed.
+  - Online levels come after the built-in ones
+    (King: after level 30, Brain: after level 20), in their own group
+    ("New Court" / "New Puzzles" - you can rename it in the panel).
+
+OTHER TABS (all appear in the game without a Play Store update)
+  Daily riddles    Pick a day and write a full riddle. On that day every
+                   player's Daily Challenge is your riddle. Empty days keep
+                   the built-in riddles. Picture optional.
+  Map riddles      New levels for worlds 6-10 of the main riddle map (Village
+                   Fair, River Ghat, Royal Kitchen, Forest Path, Festival of
+                   Lights). Pick the world first. A world with no levels shows
+                   "Coming soon" in the game. 10 full riddles per level,
+                   pictures optional. Only a world's last level can be removed.
+  Stories          New Story Mode stories: 2 steps x 3 choices (tick the
+                   clever one), a happy ending, and 4 pictures (step 1,
+                   step 2, happy ending, bad ending). Only the last story
+                   can be removed.
+  Festival events  1-5 quick levels shown on the home screen only between
+                   a first and last day (Durga Puja, Poila Baishakh...).
+  Home message     A pop-up shown once on the home screen. Changing the
+                   text shows it again to everyone.
+
+PICTURES
+  Pick any photo/drawing; the panel shrinks it (WebP, max 1024 px) and
+  uploads it when you publish. Never show the answer in a riddle picture.
+  Draw Gopal as in the game: bald on top with black side hair, tilak,
+  rudraksha mala, turquoise kurta, white chadar.
+
+FEEDBACK
+  The "Feedback" tab shows messages players send from More > Send feedback.
+  Only you can see them. Delete them with the bin button.
+
+WHERE THINGS LIVE
+  Website + level files: GitHub repo rkpandahappy-eng/gopal-buddhi-pariksha
+    levels/king.json, levels/brain.json  (the panel writes these for you)
+  Privacy policy: https://rkpandahappy-eng.github.io/gopal-buddhi-pariksha/privacy-policy.html
+  Admin + feedback: Cloudflare Worker "gopal-buddhi-pariksha" (free plan),
+    secrets ADMIN_PASSWORD and GITHUB_TOKEN, database gopal-buddhi-pariksha-feedback.
+
+IF PUBLISH STOPS WORKING
+  The GitHub token has probably expired. Make a new fine-grained token on
+  GitHub (this repo only, Contents: Read and write), then in Cloudflare open
+  Workers > gopal-buddhi-pariksha > Settings > Variables and secrets and replace
+  GITHUB_TOKEN.

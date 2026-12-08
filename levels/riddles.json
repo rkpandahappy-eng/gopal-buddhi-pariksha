@@ -1,0 +1,44 @@
+{
+ "worlds": [
+  {
+   "title": {
+    "or": "ମେଳା ପଡ଼ିଆ",
+    "en": "The Village Fair"
+   },
+   "art": "world_fair",
+   "levels": []
+  },
+  {
+   "title": {
+    "or": "ନଦୀ ଘାଟ",
+    "en": "The River Ghat"
+   },
+   "art": "world_river",
+   "levels": []
+  },
+  {
+   "title": {
+    "or": "ରାଜରୋଷେଇ",
+    "en": "The Royal Kitchen"
+   },
+   "art": "world_kitchen",
+   "levels": []
+  },
+  {
+   "title": {
+    "or": "ଜଙ୍ଗଲ ବାଟ",
+    "en": "The Forest Path"
+   },
+   "art": "world_forest",
+   "levels": []
+  },
+  {
+   "title": {
+    "or": "ଆଲୁଅର ପର୍ବ",
+    "en": "Festival of Lights"
+   },
+   "art": "world_lights",
+   "levels": []
+  }
+ ]
+}

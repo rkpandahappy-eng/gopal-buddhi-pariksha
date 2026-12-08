@@ -1,0 +1,15 @@
+{
+  // Cloudflare Worker settings for the Gopal Buddhi Pariksha game website + admin.
+  "name": "gopal-buddhi-pariksha",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Players' feedback (free D1 database).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "gopal-buddhi-pariksha-feedback" }
+  ]
+}
